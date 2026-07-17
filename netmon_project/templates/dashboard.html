@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="cards">
+  <div class="card">
+    <div class="num">{{ total_devices }}</div>
+    <div class="label">Total Devices Seen</div>
+  </div>
+  <div class="card">
+    <div class="num">{{ alerts|length }}</div>
+    <div class="label">Pending Alerts</div>
+  </div>
+  <div class="card">
+    <div class="num">{{ top_users|length }}</div>
+    <div class="label">Devices With Logged Traffic</div>
+  </div>
+</div>
+
+<div class="section-title">Top Bandwidth Consumers</div>
+<table>
+  <tr><th>IP Address</th><th>MAC Address</th><th>Total Bytes Transferred</th></tr>
+  {% for u in top_users %}
+  <tr>
+    <td>{{ u['ip_address'] }}</td>
+    <td>{{ u['mac_address'] }}</td>
+    <td>{{ "{:,}".format(u['total_bytes'] or 0) }} B</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No traffic data logged yet.</td></tr>
+  {% endfor %}
+</table>
+
+<div class="section-title">Recent Devices on Network</div>
+<table>
+  <tr><th>IP Address</th><th>MAC Address</th><th>First Seen</th><th>Last Seen</th><th>Status</th></tr>
+  {% for d in devices[:8] %}
+  <tr>
+    <td>{{ d['ip_address'] }}</td>
+    <td>{{ d['mac_address'] }}</td>
+    <td>{{ d['first_seen'] }}</td>
+    <td>{{ d['last_seen'] }}</td>
+    <td>
+      {% if d['is_known'] %}
+        <span class="badge ok">Known</span>
+      {% else %}
+        <span class="badge">Unknown</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="section-title">Latest Alerts</div>
+<table>
+  <tr><th>Type</th><th>Message</th><th>Time</th></tr>
+  {% for a in alerts[:5] %}
+  <tr>
+    <td><span class="badge">{{ a['alert_type'] }}</span></td>
+    <td>{{ a['message'] }}</td>
+    <td>{{ a['timestamp'] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No alerts. Network looks clean.</td></tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

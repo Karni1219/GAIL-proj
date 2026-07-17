@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Devices{% endblock %}
+{% block content %}
+<div class="section-title">All Discovered Devices</div>
+<table>
+  <tr><th>ID</th><th>IP Address</th><th>MAC Address</th><th>First Seen</th><th>Last Seen</th><th>Status</th></tr>
+  {% for d in devices %}
+  <tr>
+    <td>{{ d['id'] }}</td>
+    <td>{{ d['ip_address'] }}</td>
+    <td>{{ d['mac_address'] }}</td>
+    <td>{{ d['first_seen'] }}</td>
+    <td>{{ d['last_seen'] }}</td>
+    <td>
+      {% if d['is_known'] %}
+        <span class="badge ok">Known</span>
+      {% else %}
+        <span class="badge">Unknown</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
